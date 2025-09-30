@@ -1,0 +1,59 @@
+{
+  "name": "backend-express-starter",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "dotenv -e .env.production node src/server.js",
+    "dev": "dotenv -e .env.development nodemon src/server.js",
+    "seed": "dotenv -e .env.development node prisma/seed.js",
+    "migrate": "dotenv -e .env.development -- node scripts/migrate.js",
+    "migrate:dev": "dotenv -e .env.development -- npx prisma migrate dev",
+    "migrate:deploy": "dotenv -e .env.production -- npx prisma migrate deploy",
+    "migrate:reset": "dotenv -e .env.development -- npx prisma migrate reset",
+    "setup": "dotenv -e .env.development node scripts/setup.js",
+    "setup:prod": "dotenv -e .env.production node script/setup.js",
+    "create:admin": "dotenv -e .env.development node scripts/create-admin.js development",
+    "create:admin:prod": "dotenv -e .env.production node scripts/create-admin.js production",
+    "create:staff": "dotenv -e .env.development node scripts/create-staff.js development",
+    "create:staff:prod": "dotenv -e .env.production node scripts/create-staff.js production",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:rbac":"dotenv -e .env.development node scripts/test-rbac.js",
+    "test:rate-limit": "dotenv -e .env.development node scripts/test-rate-limit.js",
+    "test:rate-limit:prod": "dotenv -e .env.production node scripts/test-rate-limit.js",
+    "test:cache": "dotenv -e .env.development node scripts/test-cache.js",
+    "test:cache:prod": "dotenv -e .env.production node scripts/test-cache.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^5.0.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^6.8.1",
+    "helmet": "^7.0.0",
+    "jsonwebtoken": "^9.0.1",
+    "morgan": "^1.10.0",
+    "nodemailer": "^6.9.7",
+    "redis": "^4.6.13",
+    "passport": "^0.6.0",
+    "passport-jwt": "^4.0.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.0",
+    "winston": "^3.10.0",
+    "zod": "^3.21.4"
+  },
+  "devDependencies": {
+    "cross-env": "^10.0.0",
+    "dotenv-cli": "^10.0.0",
+    "nodemon": "^3.0.1",
+    "prisma": "^5.0.0"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  }
+}
